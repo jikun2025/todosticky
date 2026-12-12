@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "待办便签入口模块（ArkWeb 壳 + WebDAV）",
+  "main": "",
+  "author": "jikun2025",
+  "license": "AGPL-3.0-only",
+  "dependencies": {}
+}

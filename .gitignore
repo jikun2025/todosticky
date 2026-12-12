@@ -1,0 +1,12 @@
+# build artifacts
+android/build/
+android/keystore/
+android/test/webroot/
+android/test/apkx/
+android/test/server.log
+harmony/.hvigor/
+harmony/entry/build/
+harmony/oh_modules/
+harmony/entry/oh_modules/
+harmony/sign/
+*.idsig

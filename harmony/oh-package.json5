@@ -1,0 +1,11 @@
+{
+  "modelVersion": "26.0.0",
+  "name": "todo-sticky-harmony",
+  "version": "1.0.0",
+  "description": "待办便签 HarmonyOS 版（ArkWeb 壳 + WebDAV 同步）",
+  "main": "",
+  "author": "jikun2025",
+  "license": "AGPL-3.0-only",
+  "dependencies": {},
+  "devDependencies": {}
+}
