@@ -47,6 +47,8 @@ releases/    已签名安装包
 
 ## 安装包（`releases/`）
 
+预编译安装包建议从 [Releases: v1.0.0](https://github.com/jikun2025/todosticky/releases/tag/v1.0.0) 下载。
+
 | 文件 | 说明 |
 |---|---|
 | `TodoSticky-v7.1.0-windows.exe` | Windows 桌面版（ps2exe 打包，双击即用） |
