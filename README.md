@@ -25,10 +25,10 @@ releases/    已签名安装包
 
 ### Windows（`windows/`）
 
-- 技术栈：单文件 PowerShell 脚本（约 1880 行）+ WPF，无任何外部运行时依赖
+- 技术栈：单文件 PowerShell 脚本（`windows/TodoSticky.ps1`，约 2300 行）+ WPF，无任何外部运行时依赖
 - 数据：`%APPDATA%\TodoSticky\tasks.json`
+- 构建：`ps2exe` 将 ps1 打包为 exe（图标用 `windows/app.ico`），打包产物见 `releases/TodoSticky-v7.1.0-windows.exe`
 - 构建与完整开发历程见 `docs/TodoSticky-开发交接文档.md`
-- `TodoSticky.ps1` 源文件与打包 exe 将随后补入
 
 ### Android（`android/`）
 
@@ -49,6 +49,7 @@ releases/    已签名安装包
 
 | 文件 | 说明 |
 |---|---|
+| `TodoSticky-v7.1.0-windows.exe` | Windows 桌面版（ps2exe 打包，双击即用） |
 | `TodoSticky-v1.0.0.apk` | 安卓版（自签名，安装需允许未知来源） |
 | `TodoSticky-hmos-v1.0.0.hap` | 鸿蒙版（OpenHarmony 本地测试证书签名，仅供开发调试安装） |
 
