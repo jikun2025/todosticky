@@ -305,7 +305,9 @@ function openModal(html) {
   return mask; // use mask.querySelector(...) for scoped lookups
 }
 document.getElementById("modalRoot").addEventListener("click", function (ev) {
-  if (ev.classList.contains("mask")) ev.remove();
+  // 事件对象没有 classList，必须取触发元素；点遮罩本体才关闭，点对话框内容不关
+  var t = ev.target;
+  if (t && t.classList && t.classList.contains("mask")) t.remove();
 });
 
 function confirmBox(title, msg, onYes) {

@@ -63,6 +63,28 @@ struct Index {
     return assets.responseFor(path.substring(1));
   }
 
+  /**
+   * 注册原生桥。注意：ArkWeb 的 .javaScriptProxy() 组件属性只支持注册一个
+   * 对象，声明两个会互相覆盖（后注册的把先注册的顶掉），网页里 NativeHttp
+   * 变 undefined、WebDAV 同步静默失效。多对象必须走 controller
+   * registerJavaScriptProxy。注册发生在 controller 关联组件之后、页面加载
+   * 之前，所以首次加载即可用，无需 refresh。
+   */
+  private registerProxies(): void {
+    const http = this.todoHttp;
+    const io = this.todoIO;
+    if (http === null || io === null) {
+      return;
+    }
+    try {
+      this.controller.registerJavaScriptProxy(http as object, 'NativeHttp', ['httpAsync']);
+      this.controller.registerJavaScriptProxy(io as object, 'NativeIO', ['saveTextAsync']);
+      hilog.info(DOMAIN, TAG, 'proxies registered');
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'register proxies failed: %{public}s', JSON.stringify(e));
+    }
+  }
+
   private notFound(): WebResourceResponse {
     const resp = new WebResourceResponse();
     resp.setResponseCode(404);
@@ -98,18 +120,7 @@ struct Index {
           .fileAccess(false)
           .imageAccess(true)
           .onlineImageAccess(true)
-          .javaScriptProxy({
-            object: this.todoHttp as object,
-            name: 'NativeHttp',
-            methodList: ['httpAsync'],
-            controller: this.controller
-          })
-          .javaScriptProxy({
-            object: this.todoIO as object,
-            name: 'NativeIO',
-            methodList: ['saveTextAsync'],
-            controller: this.controller
-          })
+          .onControllerAttached(() => this.registerProxies())
           .javaScriptOnDocumentStart([
             {
               script: 'window.__TS_SHELL__=true;',
